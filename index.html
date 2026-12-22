@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Nyxiel7 | Personal Links</title>
+
+    <!-- FONT AWESOME -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <style>
+
+        /* GLOBAL */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+
+            background: linear-gradient(
+                to bottom,
+                #681421 0%,
+                #45101a 25%,
+                #260c13 50%,
+                #10080c 75%,
+                #050505 100%
+            );
+
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            background-size: cover;
+
+            color: #ffffff;
+
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            padding: 30px 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 420px;
+            text-align: center;
+        }
+
+
+        /* PROFILE */
+
+        .profile {
+            margin-bottom: 30px;
+        }
+
+        .profile-img {
+            width: 110px;
+            height: 110px;
+            margin: 0 auto 18px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 2px solid #a52a2a;
+
+            box-shadow:
+                0 0 20px rgba(165, 42, 42, 0.25);
+        }
+
+        .profile-img img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        .profile h1 {
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        .username {
+            color: #b9a0a3;
+            font-size: 14px;
+        }
+
+        .bio {
+            color: #cccccc;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+
+
+        /* SOCIAL LINKS */
+
+        .links {
+            display: flex;
+            flex-direction: column;
+            gap: 13px;
+        }
+
+        .link {
+            display: flex;
+            align-items: center;
+
+            text-decoration: none;
+            color: #ffffff;
+
+            background: rgba(29, 29, 36, 0.88);
+            border: 1px solid #493039;
+
+            padding: 16px;
+            border-radius: 12px;
+
+            transform: scale(1);
+            opacity: 1;
+
+            transition:
+                transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+                background 0.35s ease,
+                border-color 0.35s ease,
+                box-shadow 0.35s ease,
+                opacity 0.35s ease;
+        }
+
+        /* OTHER BUTTONS BECOME SMALLER */
+
+        .links:hover .link:not(:hover) {
+            transform: scale(0.96);
+            opacity: 0.7;
+        }
+
+        /* HOVERED BUTTON BECOMES BIGGER */
+
+        .link:hover {
+            transform: scale(1.04);
+
+            background: rgba(75, 25, 39, 0.95);
+            border-color: #a52a2a;
+
+            box-shadow:
+                0 8px 25px rgba(165, 42, 42, 0.22);
+
+            opacity: 1;
+            z-index: 2;
+        }
+
+        /* CLICK EFFECT */
+
+        .link:active {
+            transform: scale(0.97);
+            transition: transform 0.12s ease;
+        }
+
+        /* KEYBOARD FOCUS */
+
+        .link:focus-visible {
+            outline: 2px solid #a52a2a;
+            outline-offset: 4px;
+        }
+
+
+        /* ICONS */
+
+        .icon {
+            width: 40px;
+            height: 40px;
+
+            background: #303039;
+            border-radius: 10px;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            margin-right: 15px;
+            font-size: 21px;
+
+            transition:
+                background 0.35s ease,
+                transform 0.4s ease;
+        }
+
+        .link:hover .icon {
+            background: #a52a2a;
+            transform: scale(1.1);
+        }
+
+
+        /* LINK INFORMATION */
+
+        .link-info {
+            text-align: left;
+            flex: 1;
+        }
+
+        .link-info h3 {
+            font-size: 15px;
+        }
+
+        .link-info p {
+            font-size: 12px;
+            color: #999999;
+            margin-top: 4px;
+        }
+
+
+        /* ARROW */
+
+        .arrow {
+            font-size: 20px;
+            color: #999999;
+
+            transition:
+                transform 0.35s ease,
+                color 0.35s ease;
+        }
+
+        .link:hover .arrow {
+            transform: translate(4px, -4px);
+            color: #ffffff;
+        }
+
+
+        /* GENERAL ENTRANCE ANIMATION */
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(25px);
+
+            transition:
+                opacity 0.8s ease,
+                transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+
+        /* SMOOTH PROFILE PHOTO ANIMATION */
+
+        .profile-img.reveal {
+            opacity: 0;
+            transform: scale(0.75);
+            transition: none;
+        }
+
+        .profile-img.reveal.show {
+            animation: profileEnter 1.4s
+                cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes profileEnter {
+
+            0% {
+                opacity: 0;
+                transform: scale(0.75);
+            }
+
+            70% {
+                opacity: 1;
+                transform: scale(1.03);
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+        }
+
+
+        /* PRESERVE HOVER AFTER ENTRANCE */
+
+        .link.reveal.show:hover {
+            transform: scale(1.04);
+        }
+
+        .link.reveal.show:active {
+            transform: scale(0.97);
+        }
+
+
+        /* FOOTER */
+
+        footer {
+            margin-top: 30px;
+            color: #777777;
+            font-size: 12px;
+        }
+
+
+        /* RESPONSIVE */
+
+        @media (max-width: 480px) {
+
+            .container {
+                max-width: 100%;
+            }
+
+            .profile-img {
+                width: 100px;
+                height: 100px;
+            }
+
+        }
+
+
+        /* REDUCE MOTION */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .reveal {
+                opacity: 1;
+                transform: none;
+                transition: none;
+            }
+
+            .profile-img.reveal.show {
+                animation: none;
+                opacity: 1;
+                transform: none;
+            }
+
+            .link,
+            .link:hover,
+            .link:active {
+                transition: none;
+            }
+
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+    <main class="container">
+
+        <!-- PROFILE -->
+
+        <section class="profile">
+
+            <div class="profile-img reveal">
+
+                <img
+                    id="profilePhoto"
+                    src="./nyxiel7/profile%20nyxiel7.jpeg"
+                    alt="Foto Alexx">
+
+            </div>
+
+            <h1 class="reveal">Alexx🦖</h1>
+
+            <p class="username reveal">
+                @nyxiel7
+            </p>
+
+            <p class="bio reveal">
+                All my social links in one place! Temukan dan hubungi saya melalui TikTok, Instagram, WhatsApp, Discord. Let's connect! ✨
+            </p>
+
+        </section>
+
+
+        <!-- SOCIAL MEDIA -->
+
+        <nav class="links" id="socialLinks"
+            aria-label="Social media links">
+        </nav>
+
+
+        <!-- FOOTER -->
+
+        <footer class="reveal">
+            © <span id="year"></span> Alexx.
+            All Rights Reserved.
+        </footer>
+
+    </main>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        // PROFILE IMAGE CHECK
+
+        const profilePhoto =
+            document.getElementById("profilePhoto");
+
+        profilePhoto.onerror = function () {
+            console.error("Foto profil gagal dimuat!");
+        };
+
+        profilePhoto.onload = function () {
+            console.log("Foto profil berhasil dimuat!");
+        };
+
+
+        // SOCIAL MEDIA SETTINGS
+
+        const socials = [
+
+            {
+                name: "TikTok",
+                description: "Follow my TikTok",
+                icon: '<i class="fa-brands fa-tiktok"></i>',
+                url: "https://tiktok.com/@nyxiel7"
+            },
+
+            {
+                name: "Instagram Personal",
+                description: "My personal account",
+                icon: '<i class="fa-brands fa-instagram"></i>',
+                url: "https://instagram.com/nyxiel7"
+            },
+
+            {
+                name: "Instagram Second",
+                description: "My second account",
+                icon: '<i class="fa-brands fa-instagram"></i>',
+                url: "https://instagram.com/lexsanderr_"
+            },
+
+            {
+                name: "WhatsApp",
+                description: "Chat with me",
+                icon: '<i class="fa-brands fa-whatsapp"></i>',
+                url: "https://wa.me/6285111355560"
+            },
+
+            {
+                name: "Discord",
+                description: "Add my Discord",
+                icon: '<i class="fa-brands fa-discord"></i>',
+                url: "https://discord.com/users/1371338039233745031"
+            }
+
+        ];
+
+
+        // GENERATE SOCIAL LINKS
+
+        const socialContainer =
+            document.getElementById("socialLinks");
+
+        socials.forEach((social) => {
+
+            const link = document.createElement("a");
+
+            link.className = "link reveal";
+            link.href = social.url;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+
+            link.innerHTML = `
+
+                <div class="icon">
+                    ${social.icon}
+                </div>
+
+                <div class="link-info">
+
+                    <h3>${social.name}</h3>
+
+                    <p>${social.description}</p>
+
+                </div>
+
+                <div class="arrow">
+                    ↗
+                </div>
+
+            `;
+
+            socialContainer.appendChild(link);
+
+        });
+
+
+        // COPYRIGHT YEAR
+
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+
+
+        // START ENTRANCE ANIMATION
+
+        function startAnimation() {
+
+            const elements =
+                document.querySelectorAll(".reveal");
+
+            elements.forEach((element, index) => {
+
+                setTimeout(() => {
+
+                    element.classList.add("show");
+
+                }, 150 + (index * 150));
+
+            });
+
+        }
+
+
+        if (document.readyState === "complete") {
+            startAnimation();
+        } else {
+            window.addEventListener("load", startAnimation);
+        }
+
+    </script>
+
+</body>
+</html>
